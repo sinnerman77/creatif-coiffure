@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Créa'tif - Espace barbier</title>
+		<meta
+			name="description"
+			content="Créa'tif — Rasage traditionnel, taille de la barbe et soins pour un look affirmé !"
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+		/>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<header>
+			<a href="index.html" id="logo-sitename-container">
+				<img src="img/logo-site.png" alt="Logo Créa'tif" />
+				<span id="sitename">Créa&rsquo;tif</span>
+			</a>
+			<nav id="header-nav">
+				<ul>
+					<li><a href="index.html">Accueil</a></li>
+					<li><a href="coiffeur.html">Coiffeur</a></li>
+					<li><a href="barbier.html" class="nav-active" aria-current="page">Barbier</a></li>
+					<li><a href="rdv.html">Prendre RDV</a></li>
+				</ul>
+			</nav>
+			<button type="button" id="btn-burger" aria-label="Ouvrir le menu de navigation">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+		</header>
+
+		<main>
+			<h1 class="paralaxe-h1">Espace Barbier</h1>
+			<div class="paralaxe-img paralaxe-img5"></div>
+			<div class="paralaxe-text">
+				<h2>L&rsquo;art de la barbe, une tradition revisitée</h2>
+				<p>
+					Rasage traditionnel au rasoir, rasage à la coupe ou rasage de près : choisissez la
+					technique qui vous convient le mieux.
+				</p>
+			</div>
+			<div class="paralaxe-img paralaxe-img6"></div>
+			<div class="paralaxe-text">
+				<h2>Un rasage d&rsquo;exception, pour un homme d&rsquo;exception</h2>
+				<p>Taille, contour, design... Nous créons la barbe qui vous correspond.</p>
+			</div>
+			<div class="paralaxe-img paralaxe-img7"></div>
+			<div class="paralaxe-text">
+				<h2>Barbe soignée, look affirmé</h2>
+				<p>
+					Huiles, baumes, shampoings... Nous vous proposons une gamme complète de produits pour
+					prendre soin de votre barbe.
+				</p>
+			</div>
+			<div class="paralaxe-img paralaxe-img8"></div>
+			<div class="paralaxe-text">
+				<h2>Un moment pour soi, rien que pour soi</h2>
+				<p>
+					Passionnés par l&rsquo;art du rasage et de la coiffure, nous vous proposons une expérience
+					unique et sur mesure.
+				</p>
+			</div>
+			<a href="rdv.html" id="paralaxe-rdv" class="paralaxe-rdv">Prendre un rendez-vous</a>
+		</main>
+
+		<footer>
+			<div id="footer-services">
+				<h3>Nos prestations</h3>
+				<ul>
+					<li>Coupe&nbsp;homme&nbsp;et&nbsp;femme</li>
+					<li>Coloration</li>
+					<li>Mèches et balayage</li>
+					<li>Soins capillaires</li>
+					<li>Barbier</li>
+				</ul>
+			</div>
+			<div id="footer-nav">
+				<h3>Navigation</h3>
+				<ul>
+					<li><a href="index.html">Accueil</a></li>
+					<li><a href="coiffeur.html">Coiffeur</a></li>
+					<li><a href="barbier.html">Barbier</a></li>
+					<li><a href="rdv.html">Prendre RDV</a></li>
+				</ul>
+			</div>
+			<div id="footer-social">
+				<h3>&copy; All rights reserved</h3>
+				<div>
+					<a href="#" aria-label="Facebook">
+						<i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+					</a>
+					<a href="#" aria-label="Réseau social X">
+						<i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+					</a>
+					<a href="#" aria-label="Instagram">
+						<i class="fa-brands fa-instagram" aria-hidden="true"></i>
+					</a>
+				</div>
+			</div>
+		</footer>
+
+		<div id="cookie-banner">
+			<strong>Ce site web utilise des cookies</strong>
+			<p>
+				Les cookies nous permettent de personnaliser le contenu et les annonces, d'offrir des
+				fonctionnalités relatives aux médias sociaux et d'analyser notre trafic. Nous partageons
+				également des informations sur l'utilisation de notre site avec nos partenaires de médias
+				sociaux, de publicité et d'analyse, qui peuvent combiner celles-ci avec d'autres
+				informations que vous leur avez fournies ou qu'ils ont collectées lors de votre utilisation
+				de leurs services.
+			</p>
+			<a href="https://www.google.com/" id="btn-refuse-cookies">Refuser les cookies.</a>
+			<span>En refusant les cookies, vous quitterez notre site.</span>
+			<button type="button" id="btn-accept-cookies">Accepter</button>
+		</div>
+
+		<script src="js.cookie.min.js"></script>
+		<script src="script.js"></script>
+	</body>
+</html>

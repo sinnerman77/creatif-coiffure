@@ -1,0 +1,1272 @@
+/***** RESET *****/
+*,
+*::before,
+*::after {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+a {
+	text-decoration: none;
+	color: inherit;
+}
+
+ul,
+ol {
+	list-style: none;
+}
+
+button {
+	cursor: pointer;
+	border: none;
+}
+
+/***** VARIABLES *****/
+:root {
+	/* Couleurs */
+	--color-text-white: hsl(0, 0%, 95%);
+	--color-text-grey: hsl(0, 0%, 80%);
+	--color-gold: hsl(50, 99%, 40%);
+	--color-red: hsl(0, 100%, 30%);
+	--color-dark-red: hsl(0, 100%, 25%);
+	--color-darker-red: hsl(0, 100%, 15%);
+	--color-gradient-to-bottom: linear-gradient(
+		to bottom,
+		hsl(0, 100%, 6%) 0%,
+		hsl(0, 100%, 8%) 10%,
+		hsl(0, 100%, 14%) 40%,
+		hsl(0, 100%, 16%) 50%,
+		hsl(0, 100%, 14%) 60%,
+		hsl(0, 100%, 8%) 90%,
+		hsl(0, 100%, 6%) 100%
+	);
+	--color-gradient-to-right: linear-gradient(
+		to right,
+		hsl(0, 100%, 6%) 0%,
+		hsl(0, 100%, 8%) 10%,
+		hsl(0, 100%, 14%) 40%,
+		hsl(0, 100%, 16%) 50%,
+		hsl(0, 100%, 14%) 60%,
+		hsl(0, 100%, 8%) 90%,
+		hsl(0, 100%, 6%) 100%
+	);
+	--color-gradient-to-bottom-grey: linear-gradient(
+		to bottom,
+		hsl(0, 0%, 8%) 0%,
+		hsl(0, 0%, 13%) 10%,
+		hsl(0, 0%, 18%) 40%,
+		hsl(0, 0%, 19%) 50%,
+		hsl(0, 0%, 18%) 60%,
+		hsl(0, 0%, 13%) 90%,
+		hsl(0, 0%, 8%) 100%
+	);
+}
+
+/***** BASE *****/
+body {
+	font-family: "Inter", sans-serif; /* Inter : 100 à 900 */
+	font-size: 1rem;
+	text-align: justify;
+	line-height: 1.5;
+	color: var(--color-text-grey);
+	background-color: hsl(0, 0%, 15%);
+}
+
+h1,
+h2,
+h3 {
+	font-family: "Playfair Display", serif; /* Playfair : 400 à 900 */
+}
+
+.hidden {
+	display: none;
+}
+
+/**************************************/
+/* HEADER, FOOTER, SCROLLBAR, COOKIES */
+/**************************************/
+
+/***** HEADER *****/
+header {
+	height: 5rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 2rem;
+	background: var(--color-gradient-to-bottom);
+	border-top: 2px solid var(--color-text-grey);
+	border-bottom: 2px solid var(--color-text-grey);
+	overflow: hidden; /* résout le problème du hover qui déborde sur la bordure à cause du transalteY */
+}
+
+#logo-sitename-container {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	gap: 1rem;
+	font-family: "Playfair Display", serif;
+	text-transform: uppercase;
+	font-weight: 800;
+	font-size: 2.5rem;
+	text-shadow:
+		2px 1px 2px hsl(0, 0%, 60%),
+		3px 2px 2px black;
+}
+
+header img {
+	height: 100%;
+}
+
+#header-nav {
+	height: 100%;
+}
+
+header ul {
+	display: flex;
+	height: 100%;
+}
+
+header ul li {
+	display: flex;
+	font-family: "Playfair Display", serif;
+	font-weight: 800;
+}
+
+header ul li a {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	padding: 0 clamp(0.2rem, 1.4vw, 1.2rem);
+	filter: brightness(0.9);
+	transition: 0.2s ease-in-out;
+}
+
+header ul li a:hover,
+header ul li a.nav-active {
+	color: var(--color-text-white);
+	background: hsl(0, 0%, 0%, 0.35);
+	transform: translateY(1px);
+}
+
+/* Burger */
+#btn-burger {
+	position: relative;
+	display: none;
+	width: 2.5rem;
+	height: 2.5rem;
+	border: 3px solid var(--color-dark-red);
+	border: 3px solid hsl(0, 0%, 5%);
+	border-radius: 0.4rem;
+	background-color: hsl(0, 0%, 10%);
+	background-color: hsl(0, 0%, 80%);
+	z-index: 101;
+}
+
+#btn-burger span {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	height: 0.3rem;
+	width: 2rem;
+	background-color: var(--color-dark-red);
+	border: 1px solid black;
+	transform: translate(-50%, -50%);
+	transition:
+		top 0.3s ease-in-out,
+		transform 0.3s ease-in-out,
+		opacity 0.3s ease-in-out;
+}
+
+#btn-burger span:nth-child(1) {
+	top: 25%;
+}
+#btn-burger span:nth-child(3) {
+	top: 75%;
+}
+#btn-burger.active span:nth-child(1) {
+	top: 50%;
+	transform: translate(-50%, -50%) rotate(45deg);
+}
+#btn-burger.active span:nth-child(2) {
+	opacity: 0;
+}
+#btn-burger.active span:nth-child(3) {
+	top: 50%;
+	transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/***** FOOTER *****/
+footer {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	grid-template-areas: "footer-services footer-nav footer-social";
+	padding: 0.7rem 1rem;
+	font-size: 0.9rem;
+	text-align: center;
+	background: var(--color-gradient-to-bottom);
+	border-top: 2px solid var(--color-text-grey);
+	border-bottom: 2px solid var(--color-text-grey);
+}
+
+#footer-services {
+	grid-area: footer-services;
+}
+
+#footer-nav {
+	grid-area: footer-nav;
+}
+
+#footer-social {
+	grid-area: footer-social;
+}
+
+footer h3 {
+	margin-bottom: 0.4rem;
+	text-transform: uppercase;
+	font-size: 1.1rem;
+	font-weight: 800;
+	text-shadow: 0.5px 0.5px 0px black;
+}
+
+#footer-nav ul li {
+	margin: 0.5rem 0;
+	text-decoration: underline;
+	transition: color 0.2s ease-in-out;
+}
+
+#footer-nav ul li:hover {
+	font-weight: 600;
+	color: var(--color-text-white);
+}
+
+#footer-social div i {
+	margin: 0.4rem 0.8rem;
+	font-size: 1.4rem;
+	transition: color 0.2s ease-in-out;
+}
+
+#footer-social div i:hover {
+	color: var(--color-text-white);
+	transform: scale(1.05); /* Scale ici pour compenser l'absence de changement de graisse */
+}
+
+/***** SCROLLBAR *****/
+/* largeur et couleur du track */
+::-webkit-scrollbar {
+	width: 0.6rem;
+	background-color: black;
+}
+
+/* thumb avec l’astuce box-shadow */
+::-webkit-scrollbar-thumb {
+	background: var(--color-darker-red);
+	box-shadow: 0 -100vh 0 100vh var(--color-darker-red);
+}
+
+/***** COOKIES *****/
+#cookie-banner {
+	position: fixed;
+	bottom: 0;
+	z-index: 1000;
+	width: 100%;
+	padding: 1rem;
+	text-align: center;
+	background-color: hsl(0, 0%, 5%);
+	display: none; /* Caché par défaut, JS l'affiche si nécessaire */
+}
+
+#btn-accept-cookies {
+	display: block;
+	margin: 1rem auto 0;
+	padding: 0.2rem 1rem;
+	font-weight: 400;
+	font-size: 1.2rem;
+	color: var(--color-text-grey);
+	border: 1px solid var(--color-text-grey);
+	border-radius: 0.8rem;
+	box-shadow: 1px 2px 4px black;
+	background-color: var(--color-darker-red);
+	transition: 0.2s ease-in-out;
+}
+
+#btn-accept-cookies:hover {
+	color: var(--color-text-white);
+	filter: brightness(1.2);
+}
+
+#btn-refuse-cookies {
+	color: var(--color-dark-red);
+}
+
+#btn-refuse-cookies:hover {
+	color: var(--color-red);
+}
+
+/*****************************/
+/******** PAGE ACCUEIL *******/
+/*****************************/
+
+/***** WELCOME *****/
+#welcome {
+	height: 75vh;
+	position: relative;
+	background-color: black;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	border-bottom: 2px solid var(--color-text-grey);
+	overflow: hidden;
+}
+
+#welcome::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: url("img/slider.jpg");
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center;
+	opacity: 0.3;
+	animation: zoomOut 5s ease-out;
+}
+
+#welcome > * {
+	position: relative;
+	z-index: 1;
+}
+
+@keyframes zoomOut {
+	0% {
+		transform: scale(1.2);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+#welcome h1 {
+	margin-bottom: 0.5rem;
+	font-size: clamp(2.4rem, 5vw, 4rem);
+	font-weight: 800;
+	letter-spacing: 0.6rem;
+	text-shadow:
+		1px 1px 0px black,
+		-1px 1px 0px black,
+		1px -1px 0px black,
+		-1px -1px 0px black;
+}
+
+#welcome p {
+	font-size: 1.2rem;
+	width: 70%;
+}
+
+#welcome a {
+	margin-top: 1.5rem;
+	padding: 0.6rem 1.5rem 0.7rem;
+	border: 2px solid var(--color-text-grey);
+	font-family: "Playfair Display", serif;
+	font-weight: 600;
+	font-size: 1.2rem;
+	background-color: hsl(0, 100%, 15%, 0.6);
+	border-radius: 1.2rem;
+	box-shadow: 1px 2px 4px black;
+	transition: 0.2s ease-in-out;
+}
+
+#welcome a:hover {
+	/* font-weight: 650; */
+	color: var(--color-text-white);
+	border: 2px solid var(--color-text-white);
+	background-color: hsl(0, 100%, 15%, 0.9);
+}
+#welcome a:focus {
+	outline: 2px solid var(--color-text-white);
+	outline-offset: 1px;
+}
+
+/***** MAIN *****/
+/* services-nav */
+#services-nav {
+	width: 75%;
+	margin: 2rem auto;
+}
+
+#services-nav ul {
+	display: flex;
+	justify-content: space-between;
+}
+
+#services-nav ul li {
+	width: 30%;
+	border-radius: 0.5rem;
+	overflow: hidden;
+	border: 2px solid var(--color-text-grey);
+}
+
+#services-nav ul li img {
+	width: 100%;
+	transition: 0.25s ease-in-out;
+}
+
+#services-nav ul li img:hover {
+	transform: scale(1.2);
+}
+
+#services-nav ul li a {
+	position: relative;
+	display: flex;
+}
+
+#services-nav ul li a:focus {
+	outline: 8px solid var(--color-text-white);
+	outline-offset: -6px;
+	border-radius: 0.3rem;
+}
+
+#services-nav ul li a .img-label {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	pointer-events: none;
+	background-color: hsl(0, 0%, 0%, 0.35);
+}
+
+#services-nav ul li:nth-child(2) a .img-label {
+	background-color: hsl(0, 0%, 0%, 0.1); /* correction plus clair pour uniformité */
+}
+
+#services-nav ul li:nth-child(3) a .img-label {
+	background-color: hsl(0, 0%, 0%, 0.4); /* correction plus sombre pour uniformité */
+}
+
+.services-nav-line1 {
+	font-size: clamp(1.5rem, 3vw, 2.8rem);
+	font-weight: bold;
+	line-height: 1.2;
+	color: var(--color-red);
+	text-shadow: 2px 2px 2px hsl(0, 0%, 0%);
+}
+
+.services-nav-line2 {
+	font-size: clamp(1.4rem, 2.8vw, 2.6rem);
+	font-weight: bold;
+	color: rgb(196, 196, 196);
+	text-shadow: 2px 2px 2px hsl(0, 0%, 0%);
+	line-height: 1.2;
+}
+
+/* services-main */
+#services-main {
+	width: 75%;
+	margin: 0 auto 2rem;
+	padding: 1.5rem;
+	background-color: hsl(0, 0%, 90%);
+	border-radius: 0.5rem;
+}
+
+#services-list img {
+	float: right;
+	margin: 0 0 0.5rem 1.5rem;
+	border: 1px solid black;
+	border-radius: 0.25rem;
+	box-shadow: 1px 2px 4px hsl(0, 0%, 27%);
+	width: 38%;
+}
+
+#services-list h2 {
+	margin-bottom: 0.4rem;
+	font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+	font-weight: 800;
+	text-align: left;
+	line-height: 1.1;
+	text-transform: uppercase;
+	color: var(--color-red);
+	text-shadow: 1px 1px 2px hsl(0, 0%, 10%);
+}
+
+#services-list h3 {
+	margin: 1.5rem 0 0.6rem;
+	font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+	font-weight: 800;
+	text-align: left;
+	line-height: 1.1;
+	color: var(--color-red);
+}
+
+#services-list p {
+	margin-bottom: 0.3rem;
+	font-size: 1rem;
+	line-height: 1.4;
+	color: black;
+}
+
+/* services-team */
+#services-team {
+	display: flex;
+	justify-content: space-around;
+	margin-top: 1.5rem;
+	padding: 1rem;
+	background-color: hsl(0, 0%, 10%);
+	background: var(--color-gradient-to-bottom);
+	box-shadow: 1px 2px 4px hsl(0, 0%, 27%);
+	border-radius: 1rem;
+}
+
+#services-team figure {
+	padding: 0.5rem 0.4rem;
+	width: 20%;
+	gap: 0.4rem;
+	border-radius: 0.4rem;
+	border: 1px solid transparent; /* évite le saut lors du hover*/
+	transform-origin: center;
+	transition: all 0.3s ease-in-out;
+	/* !!! Solution fournie par une IA pour éviter un vilain flou avec le scale, je n'ai pas trouvé moi-même de solution */
+	will-change: transform;
+	backface-visibility: hidden;
+	transform: scale(1);
+	transition: transform 0.3s ease-in-out;
+}
+
+#services-team figure:hover {
+	background-color: hsla(0, 100%, 73%, 0.15);
+	border-color: var(--color-text-grey);
+	transform: scale(1.04);
+}
+
+#services-team img {
+	aspect-ratio: 1/1;
+	width: 100%;
+	object-fit: cover;
+	border: 2px solid var(--color-text-grey);
+	border-radius: 50%;
+}
+
+#services-team figcaption {
+	text-align: center;
+	margin-top: 0.5rem;
+	font-size: 0.8rem;
+	font-weight: 800;
+}
+
+#services-team figcaption span {
+	font-size: 1.3rem;
+}
+
+/* services-rdv */
+#services-rdv {
+	margin-top: 1rem;
+	padding: 0.3rem;
+	font-size: 1.5rem;
+	font-weight: 600;
+	display: block;
+	text-align: center;
+	background-color: hsl(0, 100%, 15%);
+	border: 2px solid black;
+	box-shadow: 1px 2px 4px hsl(0, 0%, 27%);
+	border-radius: 1rem;
+	transition: 0.2s;
+}
+#services-rdv:hover {
+	font-weight: 650;
+	color: var(--color-text-white);
+	background-color: hsl(0, 100%, 18%);
+}
+
+#services-rdv:focus {
+	outline: 4px solid black;
+	outline-offset: 2px;
+}
+
+/*****************************/
+/* PAGES COIFFEUR et BARBIER */
+/*****************************/
+
+.paralaxe-h1 {
+	z-index: 1;
+	padding: 1rem 0;
+	text-shadow: 2px 2px 4px hsla(0, 0%, 0%);
+	text-align: center;
+	background: var(--color-gradient-to-bottom-grey);
+	border-bottom: 2px solid var(--color-text-grey);
+}
+
+.paralaxe-img {
+	width: 100%;
+	height: 100vh;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
+}
+
+.paralaxe-img1 {
+	background-image: url(img/coiffeur-1.jpg);
+}
+.paralaxe-img2 {
+	background-image: url(img/coiffeur-2.jpg);
+}
+.paralaxe-img3 {
+	background-image: url(img/coiffeur-3.jpg);
+	background-position: left;
+}
+.paralaxe-img4 {
+	background-image: url(img/coiffeur-4.jpg);
+}
+
+.paralaxe-img5 {
+	background-image: url(img/barbier-1.jpg);
+}
+.paralaxe-img6 {
+	background-image: url(img/barbier-2.jpg);
+}
+.paralaxe-img7 {
+	background-image: url(img/barbier-3.jpg);
+}
+.paralaxe-img8 {
+	background-image: url(img/barbier-4.jpg);
+}
+
+.paralaxe-text {
+	padding: 1.6rem 0.5rem 1.8rem;
+	text-align: center;
+	background: var(--color-gradient-to-bottom);
+	border-top: 2px solid var(--color-text-grey);
+	border-bottom: 2px solid var(--color-text-grey);
+}
+
+.paralaxe-text h2 {
+	padding-bottom: 0.3rem;
+	text-transform: uppercase;
+	font-size: 1.7rem;
+	text-shadow: 2px 1px 2px hsl(0, 0%, 5%);
+}
+
+.paralaxe-text p {
+	font-weight: 600;
+	font-size: 1.1rem;
+}
+
+#paralaxe-rdv {
+	width: 100%;
+	margin: 0;
+	padding: 0.3rem;
+	font-size: 1.5rem;
+	font-weight: 600;
+	display: block;
+	text-align: center;
+	color: var(--color-text-white); /* white et pas grey pour compenser background grey */
+	border-top: solid 2px var(--color-text-grey);
+	border-bottom: solid 2px var(--color-text-grey);
+	background: var(--color-gradient-to-bottom-grey);
+	transition: 0.2s ease-in-out;
+}
+
+#paralaxe-rdv:hover {
+	font-weight: 700;
+	filter: brightness(1.2);
+}
+#paralaxe-rdv:focus {
+	outline: 4px solid black;
+	outline-offset: -2px;
+}
+
+/*****************************/
+/********* PAGE RDV *********/
+/*****************************/
+
+body.rdv-page {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	height: 100vh;
+	background-color: hsl(0, 0%, 2%);
+}
+
+body.rdv-page main {
+	display: flex;
+	width: 80%;
+	margin: 0 auto;
+	background-color: hsl(0, 0%, 20%);
+	background: var(--color-gradient-to-bottom-grey);
+}
+
+body.rdv-page main img {
+	width: 40%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top center; /* conserve le haut de l'image (partie intéressante), crope le bas */
+}
+
+#rendez-vous {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2rem;
+	overflow-y: auto;
+}
+
+#rendez-vous h1,
+body.creer-compte-page h1 {
+	margin-top: 0;
+	margin-bottom: clamp(0.5rem 2vh 2rem);
+	font-size: clamp(1.6rem, 5vw, 2.5rem);
+	line-height: 1.2;
+	color: var(--color-gold);
+	text-shadow: 2px 2px 2px hsl(0, 0%, 5%);
+}
+
+#rendez-vous p {
+	font-size: 1rem;
+}
+
+#rendez-vous a {
+	font-size: 1.1rem;
+}
+
+#rendez-vous hr {
+	margin: 0.5rem 0;
+}
+
+/* Formulaires de login et password */
+#form-container-rdv,
+#form-container-registration {
+	width: clamp(300px, 75%, 400px);
+	padding: 1rem;
+	color: var(--color-text-white); /* white pour compenser contraste faible dû au background grey */
+	border: 2px solid black;
+	margin: 0 auto;
+	border-radius: 0.5rem;
+	box-shadow: 2px 2px 4px hsl(0, 0%, 5%);
+	background: var(--color-gradient-to-bottom-grey);
+}
+
+#form-container-rdv h3 {
+	font-size: 1.3rem;
+	margin-bottom: 0.2rem;
+}
+
+label,
+input {
+	display: block;
+	padding: 0.25rem;
+	border-radius: 0.4rem;
+}
+
+input:focus {
+	box-shadow: 0 0 0 1px var(--color-gold);
+	outline: none;
+}
+
+#btn-validation-login,
+#btn-validation-password,
+#btn-validation-email,
+#btn-validation-account {
+	margin: 1rem 0 0.3rem;
+	padding: 0.4rem 3rem;
+	font-size: 1.2rem;
+	font-weight: 600;
+	color: hsl(0, 0%, 15%);
+	border: none;
+	border-radius: 0.5rem;
+	box-shadow: inset 0px 0px 2px 1px rgb(80, 80, 80);
+	background-color: var(--color-gold);
+	transition: 0.5 ease;
+}
+
+#btn-validation-login:hover,
+#btn-validation-password:hover,
+#btn-validation-email:hover,
+#btn-validation-account:hover {
+	background-color: var(--color-gold);
+	filter: brightness(1.15);
+}
+
+/* Style pour le bouton désactivé */
+#btn-validation-login:disabled,
+#btn-validation-password:disabled,
+#btn-validation-email:disabled {
+	background-color: hsl(0, 0%, 80%);
+	color: hsl(0, 0%, 10%);
+	cursor: not-allowed;
+	box-shadow: inset 0px 0px 2px 1px rgb(150, 150, 150);
+	opacity: 0.6;
+}
+
+#btn-validation-login:disabled:hover,
+#btn-validation-password:disabled:hover,
+#btn-validation-email:disabled:hover {
+	background-color: hsl(0, 0%, 80%);
+	transform: none;
+}
+
+/* Animation label */
+.input-content {
+	position: relative;
+	margin: 0.8rem 0 0.2rem;
+}
+
+.input-content input {
+	width: 100%;
+	padding: 0.75rem;
+	border: 2px solid hsl(0, 0%, 70%);
+	border-radius: 0.4rem;
+	font-size: 1rem;
+	box-sizing: border-box;
+}
+
+.input-content input:focus {
+	border-color: var(--color-gold);
+	outline: none;
+}
+
+.input-content label {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	left: 0.8rem;
+	color: hsl(0, 0%, 50%);
+	font-size: 1rem;
+	pointer-events: none;
+	transform-origin: left;
+	transition: 0.3s;
+}
+
+.input-content label.active {
+	top: 0;
+	left: 1rem;
+	padding: 0.1rem 0.5rem;
+	font-size: 0.8rem;
+	color: black;
+	font-weight: bold;
+	background-color: var(--color-gold);
+	border: 1px solid black;
+}
+
+#rendez-vous a,
+#rendez-vous button,
+#btn-random-password {
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--color-gold);
+	background: none;
+	border: none;
+	text-align: left;
+	transition: 0.2s;
+}
+
+#rendez-vous a:hover,
+#rendez-vous button:hover,
+#btn-random-password:hover {
+	color: var(--color-gold);
+	filter: brightness(1.2);
+}
+
+#form-password-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+	margin-bottom: -0.2rem;
+}
+
+#form-password-top #pseudo {
+	font-size: 1.3rem;
+	font-weight: 600;
+	color: hsl(120, 100%, 30%);
+}
+
+/* check gold de font awesome */
+#pseudo i {
+	margin-right: 0.5rem;
+	color: var(--color-gold);
+}
+
+#btn-display-password i {
+	color: var(--color-gold);
+}
+
+/***************************
+MODALE mot de passe oublié
+***************************/
+
+/* Overlay plein écran */
+.modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: hsla(0, 0%, 0%, 0.6);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 1000;
+}
+
+.modal-overlay.hidden {
+	display: none;
+}
+
+/* Boîte du formulaire password oublié */
+.modal-password {
+	position: relative;
+	background: var(--color-gradient-to-bottom-grey);
+	padding: 2rem;
+	border-radius: 1rem;
+	width: 90%;
+	max-width: 500px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.modal-password h2 {
+	margin-top: 0;
+	margin-bottom: 1rem;
+	text-align: center;
+	color: var(--color-gold);
+	font-size: 1.5rem;
+}
+
+.modal-password p {
+	margin: 1rem auto;
+	padding: 0;
+}
+
+/* Bouton X fermeture modale */
+.modal-close {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+}
+
+.modal-close i {
+	font-size: 1.5rem;
+}
+
+#email-input {
+	color: black;
+}
+
+/* Message invalid.valid email */
+.modal-password #invalid-email {
+	font-size: 0.95rem;
+	margin: 0;
+	color: var(--color-red);
+	filter: brightness(1.4);
+}
+
+.modal-password #valid-email,
+.modal-password #email-sent {
+	font-size: 0.9rem;
+	margin: 0;
+	color: hsl(120, 100%, 30%);
+}
+
+/*****************************/
+/***** PAGE CREER-COMPTE *****/
+/*****************************/
+
+body.creer-compte-page {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	height: 100vh;
+	text-align: center;
+	background-color: hsl(0, 0%, 2%);
+}
+
+body.creer-compte-page main {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2rem;
+	width: 80%;
+	margin: 0 auto;
+	background-color: hsl(0, 0%, 20%);
+	background: var(--color-gradient-to-bottom-grey);
+}
+
+#triangle-top,
+#triangle-bottom {
+	width: 80vw;
+	margin: 0 auto;
+	border-top: 1rem solid hsl(0, 100%, 5%);
+	border-bottom: 1rem solid transparent;
+	border-left: 10rem solid transparent;
+	border-right: 10rem solid transparent;
+}
+
+#triangle-bottom {
+	border-top: 1rem solid transparent;
+	border-bottom: 1rem solid hsl(0, 100%, 5%);
+	border-left: 10rem solid transparent;
+	border-right: 10rem solid transparent;
+}
+
+#missing-field {
+	margin: 0.4rem;
+	min-height: 1rem;
+	font-size: 0.9rem;
+	line-height: 1.1;
+	color: var(--color-red);
+	filter: brightness(1.4);
+	font-weight: 600;
+}
+
+#btn-validation-account {
+	margin-top: 0.2rem;
+}
+
+/*****************************/
+/****** PAGE TRAITEMENT ******/
+/*****************************/
+
+body.traitement-page {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	height: 100vh;
+	text-align: center;
+	background-color: hsl(0, 0%, 2%);
+}
+
+body.traitement-page h1 {
+	margin: 4rem auto 2rem;
+	font-size: clamp(2.5rem, 3.5vw, 4rem);
+	text-align: center;
+	color: var(--color-gold);
+	text-shadow: 2px 2px 2px hsl(0, 0%, 5%);
+}
+
+body.traitement-page main a {
+	font-size: 1.2rem;
+	text-decoration: underline;
+}
+
+/***** FOOTER SPECIFIQUE (pages RDV, CREER-COMPTE, TRAITEMENT *****/
+/* Objectif : faible heigth du footer > tout le contenu dans le viewport, jamais de scrolling vertical */
+body.rdv-page footer,
+body.traitement-page footer,
+body.creer-compte-page footer {
+	display: flex;
+	justify-content: space-around;
+}
+
+body.rdv-page #footer-services h3,
+body.traitement-page #footer-services h3,
+body.creer-compte-page #footer-services h3 {
+	text-align: center;
+}
+
+body.rdv-page #footer-services ul,
+body.traitement-page #footer-services ul,
+body.creer-compte-page #footer-services ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.1rem 0.8rem;
+}
+
+body.rdv-page #footer-social div,
+body.traitement-page #footer-social div,
+body.creer-compte-page #footer-social div {
+	display: flex;
+	justify-content: center;
+}
+
+/*****************************/
+/********* BREAKPOINT ********/
+/*****************************/
+
+@media (max-width: 768px) {
+	body {
+		text-align: left;
+	}
+
+	/***** HEADER *****/
+	header {
+		padding: 0.5rem 1rem;
+	}
+	#logo-site img {
+		height: 50px;
+	}
+
+	#sitename {
+		font-size: 2rem;
+	}
+
+	/* Burger */
+	body.no-scroll {
+		overflow: hidden; /* Solution pour empêcher le scrolling quand nav.open */
+	}
+
+	#btn-burger {
+		display: block;
+	}
+
+	#header-nav {
+		position: fixed;
+		display: flex;
+		justify-content: center;
+		top: 5rem;
+		left: 0;
+		width: 100%;
+		height: calc(100vh - 5rem);
+		background: var(--color-gradient-to-bottom-grey);
+		transform: translateX(-100%);
+		transition: transform 0.3s ease-in-out;
+		z-index: 100;
+		visibility: hidden; /* Solution pour empêcher le focus avec la navigation clavier */
+	}
+
+	#header-nav.open {
+		transform: translateX(0);
+		visibility: visible;
+	}
+
+	header ul {
+		flex-direction: column;
+		width: 100%;
+	}
+
+	header ul li a {
+		width: 100%;
+		font-size: 1.5rem;
+		justify-content: center;
+		padding: 1rem 0 1rem;
+		transition:
+			background-color 0.2s ease-in-out,
+			transform 0.2s ease-in-out;
+	}
+
+	header ul li a:hover,
+	header ul li a.nav-active {
+		background: hsl(0, 0%, 0%, 0.3);
+		transform: translateY(2px);
+	}
+
+	/***** MAIN *****/
+	/* services-nav */
+	#services-nav ul {
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	#services-nav ul li {
+		width: 70%;
+		margin: 0 auto;
+	}
+
+	.services-nav-line1 {
+		font-size: clamp(1.4rem, 8vw, 3.8rem);
+	}
+
+	.services-nav-line2 {
+		font-size: clamp(1.3rem, 7vw, 3.6rem);
+	}
+
+	/* services-main */
+	#services-main {
+		width: 90%;
+		padding: 1rem;
+	}
+
+	#services-list img {
+		float: none;
+		margin: 0 auto 1.5rem;
+		width: 100%;
+	}
+
+	/* services-team */
+	#services-team {
+		flex-direction: column;
+		padding-top: 2.4rem;
+		background: var(--color-gradient-to-right);
+	}
+
+	#services-team figure {
+		width: 90%;
+		margin: 0 auto 1.5rem;
+	}
+
+	#services-team figcaption {
+		text-align: center;
+		font-size: 1.2rem;
+		font-weight: bold;
+	}
+	#services-team figcaption span {
+		font-size: 1.4rem;
+	}
+
+	/* services-rdv */
+	#services-rdv {
+		font-size: 1.3rem;
+	}
+
+	/***** FOOTER GENERAL *****/
+	footer {
+		grid-template-columns: repeat(2, 1fr);
+		grid-template-areas:
+			"footer-services footer-nav"
+			"footer-social footer-social";
+	}
+
+	/****************************/
+	/* PAGES COIFFEUR & BARBIER */
+	/****************************/
+
+	/* Cadrage horizontal différent (pas top, mais mieux sur width 360px) */
+	.paralaxe-img1 {
+		background-position: 58%;
+	}
+	.paralaxe-img3 {
+		background-position: 28%;
+	}
+	.paralaxe-img5 {
+		background-position: 43%;
+	}
+	.paralaxe-img7 {
+		background-position: 33%;
+	}
+	.paralaxe-img8 {
+		background-position: 80%;
+	}
+
+	/*****************************/
+	/* PAGES RDV et CREER-COMPTE */
+	/*****************************/
+
+	body.rdv-page main,
+	body.creer-compte-page main {
+		width: 100%;
+	}
+
+	body.rdv-page main img {
+		display: none;
+	}
+
+	body.rdv-page #footer-social div,
+	body.traitement-page #footer-social div,
+	body.creer-compte-page #footer-social div {
+		flex-wrap: nowrap;
+	}
+
+	#rendez-vous h1 {
+		margin: 0;
+		padding: 0;
+	}
+}
+
+#triangle-top,
+#triangle-bottom {
+	display: none;
+}
+
+body.creer-compte-page main {
+	justify-content: center;
+	gap: 2rem;
+}

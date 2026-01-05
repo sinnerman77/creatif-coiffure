@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Créa'tif - Espace coiffure</title>
+		<meta
+			name="description"
+			content="Créa'tif — Coupes courtes, mi-longues et longues, nos coiffeurs donnent vie à vos envies !"
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+		/>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<header>
+			<a href="index.html" id="logo-sitename-container">
+				<img src="img/logo-site.png" alt="Logo Créa'tif" />
+				<span id="sitename">Créa&rsquo;tif</span>
+			</a>
+			<nav id="header-nav">
+				<ul>
+					<li><a href="index.html">Accueil</a></li>
+					<li><a href="coiffeur.html" class="nav-active" aria-current="page">Coiffeur</a></li>
+					<li><a href="barbier.html">Barbier</a></li>
+					<li><a href="rdv.html">Prendre RDV</a></li>
+				</ul>
+			</nav>
+			<button type="button" id="btn-burger" aria-label="Ouvrir le menu de navigation">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+		</header>
+
+		<main>
+			<h1 class="paralaxe-h1">Espace Coiffeur</h1>
+			<div class="paralaxe-img paralaxe-img1"></div>
+			<div class="paralaxe-text">
+				<h2>L&rsquo;élégance à portée de&nbsp;cheveux</h2>
+				<p>Des coupes tendances et personnalisées pour sublimer votre&nbsp;visage.</p>
+			</div>
+			<div class="paralaxe-img paralaxe-img2"></div>
+			<div class="paralaxe-text">
+				<h2>Votre beauté, notre passion</h2>
+				<p>Coupes courtes, mi-longues, longues... Nous avons la coupe idéale pour vous.</p>
+			</div>
+			<div class="paralaxe-img paralaxe-img3"></div>
+			<div class="paralaxe-text">
+				<h2>Détendez-vous, nous nous occupons de&nbsp;tout</h2>
+				<p>
+					Soins personnalisés pour cheveux secs, abîmés, ou colorés. Redonnez vie à vos cheveux.
+				</p>
+			</div>
+			<div class="paralaxe-img paralaxe-img4"></div>
+			<div class="paralaxe-text">
+				<h2>Coiffure et bien-être, un duo gagnant</h2>
+				<p>
+					Chignons, tresses, boucles... Nous créons les coiffures de vos rêves pour toutes vos
+					occasions.
+				</p>
+			</div>
+			<a href="rdv.html" id="paralaxe-rdv" class="paralaxe-rdv">Prendre un rendez-vous</a>
+		</main>
+
+		<footer>
+			<div id="footer-services">
+				<h3>Nos prestations</h3>
+				<ul>
+					<li>Coupe&nbsp;homme&nbsp;et&nbsp;femme</li>
+					<li>Coloration</li>
+					<li>Mèches et balayage</li>
+					<li>Soins capillaires</li>
+					<li>Barbier</li>
+				</ul>
+			</div>
+			<div id="footer-nav">
+				<h3>Navigation</h3>
+				<ul>
+					<li><a href="index.html">Accueil</a></li>
+					<li><a href="coiffeur.html">Coiffeur</a></li>
+					<li><a href="barbier.html">Barbier</a></li>
+					<li><a href="rdv.html">Prendre RDV</a></li>
+				</ul>
+			</div>
+			<div id="footer-social">
+				<h3>&copy; All rights reserved</h3>
+				<div>
+					<a href="#" aria-label="Facebook">
+						<i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+					</a>
+					<a href="#" aria-label="Réseau social X">
+						<i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+					</a>
+					<a href="#" aria-label="Instagram">
+						<i class="fa-brands fa-instagram" aria-hidden="true"></i>
+					</a>
+				</div>
+			</div>
+		</footer>
+
+		<div id="cookie-banner">
+			<strong>Ce site web utilise des cookies</strong>
+			<p>
+				Les cookies nous permettent de personnaliser le contenu et les annonces, d'offrir des
+				fonctionnalités relatives aux médias sociaux et d'analyser notre trafic. Nous partageons
+				également des informations sur l'utilisation de notre site avec nos partenaires de médias
+				sociaux, de publicité et d'analyse, qui peuvent combiner celles-ci avec d'autres
+				informations que vous leur avez fournies ou qu'ils ont collectées lors de votre utilisation
+				de leurs services.
+			</p>
+			<a href="https://www.google.com/" id="btn-refuse-cookies">Refuser les cookies.</a>
+			<span>En refusant les cookies, vous quitterez notre site.</span>
+			<button type="button" id="btn-accept-cookies">Accepter</button>
+		</div>
+
+		<script src="js.cookie.min.js"></script>
+		<script src="script.js"></script>
+	</body>
+</html>

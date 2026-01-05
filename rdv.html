@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Créa'tif - Prendre un rendez-vous</title>
+		<meta name="description" content="Créa'tif — Prenez rendez-vous en ligne en quelques clics !" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+		/>
+		<link rel="stylesheet" href="animate.min.css" />
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body class="rdv-page">
+		<header>
+			<a href="index.html" id="logo-sitename-container">
+				<img src="img/logo-site.png" alt="Logo Créa'tif" />
+				<span id="sitename">Créa&rsquo;tif</span>
+			</a>
+			<nav id="header-nav">
+				<ul>
+					<li><a href="index.html">Accueil</a></li>
+					<li><a href="coiffeur.html">Coiffeur</a></li>
+					<li><a href="barbier.html">Barbier</a></li>
+					<li><a href="rdv.html" class="nav-active" aria-current="page">Prendre RDV</a></li>
+				</ul>
+			</nav>
+			<button type="button" id="btn-burger" aria-label="Ouvrir le menu de navigation">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+		</header>
+
+		<main>
+			<img src="img/cct.jpg" alt="" />
+			<div id="rendez-vous">
+				<h1>Prendre RDV</h1>
+				<div id="form-container-rdv">
+					<!-- Formulaire login -->
+					<form id="form-login" action="traitement.html" method="post">
+						<h3>Accès Compte Client</h3>
+						<p>Entrez votre identifiant</p>
+						<div class="input-content">
+							<input
+								type="text"
+								name="login"
+								id="login-input"
+								title="Entrez votre identifiant"
+								required
+							/>
+							<label for="login-input">Votre identifiant</label>
+						</div>
+						<input type="submit" value="Suivant" id="btn-validation-login" />
+						<div id="registration">
+							<p>Pas encore client ?</p>
+							<a href="creer-compte.html">Créez votre compte</a>
+						</div>
+					</form>
+					<!-- Formulaire password -->
+					<form action="traitement.html" method="post" id="form-password" class="hidden">
+						<div id="form-password-top">
+							<h3>Identifiant&nbsp;:</h3>
+							<p id="pseudo"></p>
+						</div>
+						<button type="button" id="btn-back-to-login">Modifier l&rsquo;identifiant</button>
+						<hr />
+						<div id="form-password-bottom">
+							<h3>Entrez votre mot de passe</h3>
+							<div class="input-content">
+								<input
+									type="password"
+									name="password"
+									id="password-input"
+									title="Entrez votre mot de passe"
+									required
+								/>
+								<label for="password-input">Votre mot de passe</label>
+							</div>
+							<button type="button" id="btn-display-password" aria-pressed="false">
+								<i class="fa-solid fa-eye"></i>&nbsp;Afficher le mot de passe
+							</button>
+							<input type="submit" value="Validation" id="btn-validation-password" />
+							<button type="button" id="btn-forgotten-password">&nbsp;Mot de passe oublié ?</button>
+						</div>
+					</form>
+				</div>
+				<!-- Modale mot de passe oublié -->
+				<div id="modal-forgotten-password-overlay" class="modal-overlay hidden animate__animated">
+					<div id="modal-forgotten-password" class="modal-password animate__animated">
+						<button
+							type="button"
+							id="btn-modal-close"
+							class="modal-close"
+							aria-label="Fermer la modale"
+						>
+							<i class="fa-solid fa-circle-xmark"></i>
+						</button>
+						<h2 id="modal-title">Mot de passe oublié ?</h2>
+						<form>
+							<p><i class="fa-solid fa-envelope"></i>&nbsp;Entrez votre adresse e-mail</p>
+							<div class="input-content">
+								<input
+									type="email"
+									name="email"
+									id="email-input"
+									title="Entrez votre adresse e-mail"
+									required
+								/>
+								<label for="email-input">Adresse e-mail</label>
+							</div>
+							<p id="invalid-email" aria-live="polite">Veuillez entrer une adresse valide</p>
+							<p id="valid-email" aria-live="polite">Adresse e-mail valide</p>
+							<p id="email-sent" class="hidden" aria-live="polite">E-mail envoyé</p>
+							<input type="button" value="Envoyer" id="btn-validation-email" disabled />
+						</form>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<footer>
+			<div id="footer-services">
+				<h3>Nos prestations</h3>
+				<ul>
+					<li>Coupe&nbsp;homme&nbsp;et&nbsp;femme</li>
+					<li>Coloration</li>
+					<li>Mèches&nbsp;et&nbsp;balayage</li>
+					<li>Soins&nbsp;capillaires</li>
+					<li>Barbier</li>
+				</ul>
+			</div>
+
+			<div id="footer-social">
+				<h3>&copy; All rights reserved</h3>
+				<div>
+					<a href="#" aria-label="Facebook">
+						<i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+					</a>
+					<a href="#" aria-label="Réseau social X">
+						<i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+					</a>
+					<a href="#" aria-label="Instagram">
+						<i class="fa-brands fa-instagram" aria-hidden="true"></i>
+					</a>
+				</div>
+			</div>
+		</footer>
+
+		<div id="cookie-banner">
+			<strong>Ce site web utilise des cookies</strong>
+			<p>
+				Les cookies nous permettent de personnaliser le contenu et les annonces, d'offrir des
+				fonctionnalités relatives aux médias sociaux et d'analyser notre trafic. Nous partageons
+				également des informations sur l'utilisation de notre site avec nos partenaires de médias
+				sociaux, de publicité et d'analyse, qui peuvent combiner celles-ci avec d'autres
+				informations que vous leur avez fournies ou qu'ils ont collectées lors de votre utilisation
+				de leurs services.
+			</p>
+			<a href="https://www.google.com/" id="btn-refuse-cookies">Refuser les cookies.</a>
+			<span>En refusant les cookies, vous quitterez notre site.</span>
+			<button type="button" id="btn-accept-cookies">Accepter</button>
+		</div>
+
+		<script src="js.cookie.min.js"></script>
+		<script src="script.js"></script>
+	</body>
+</html>
